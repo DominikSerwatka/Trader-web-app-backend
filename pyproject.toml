@@ -1,0 +1,51 @@
+[project]
+name = "trader-web-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy",
+    "alembic",
+    "psycopg2-binary",
+    "slowapi",
+    "python-dotenv",
+    "pyjwt",
+    "passlib[bcrypt]",
+    "bcrypt==4.0.1",
+    "python-multipart",
+    "email-validator",
+    "passlib",
+    "yfinance"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "pytest-asyncio",
+    "httpx",
+    "ruff",
+    "alembic",
+    "yfinance"
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+respect-gitignore = true
+extend-exclude = ["alembic", "migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "TID", "PTH", "C4", "T20"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+combine-as-imports = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
